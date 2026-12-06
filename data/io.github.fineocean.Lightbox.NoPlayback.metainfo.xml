@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.fineocean.Lightbox.NoPlayback</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Lightbox (No Playback)</name>
+  <summary>Browse your photo folders without an in-app video player</summary>
+  <developer id="io.github.fineocean">
+    <name>FineOcean</name>
+  </developer>
+
+  <description>
+    <p>
+      This is Lightbox, a fast, folder-based photo viewer, built without its video
+      player. Videos still show in your folders with thumbnails, made in a separate
+      sandbox, but they are never decoded inside the app: opening one hands it to
+      your video player. Your files are only ever read, never changed.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>Three views, remembered per folder: single photo with a gliding film strip, a mosaic or square grid, and a full-width feed where long screenshots stay sharp</li>
+      <li>Sort by name, or by date with the mosaic in day, month or year sections</li>
+      <li>Pin, rename, describe and reorder folders, and choose their cover photos</li>
+      <li>Picks up where you left off: folder, photo, view and scroll position</li>
+      <li>Animated GIF and WebP images</li>
+      <li>No video decoding inside the app; the app never uses the network</li>
+    </ul>
+  </description>
+
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/fineocean/lightbox/v0.1.0/data/screenshots/mosaic.png</image>
+      <caption>The mosaic: every photo uncropped</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/fineocean/lightbox/v0.1.0/data/screenshots/single.png</image>
+      <caption>One photo at a time, with a gliding film strip</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/fineocean/lightbox/v0.1.0/data/screenshots/feed.png</image>
+      <caption>The feed: scroll through a folder, zoom with a pinch</caption>
+    </screenshot>
+  </screenshots>
+
+  <launchable type="desktop-id">io.github.fineocean.Lightbox.NoPlayback.desktop</launchable>
+  <provides>
+    <binary>lightbox-noplayback</binary>
+  </provides>
+
+  <url type="homepage">https://github.com/fineocean/lightbox</url>
+  <url type="bugtracker">https://github.com/fineocean/lightbox/issues</url>
+  <url type="vcs-browser">https://github.com/fineocean/lightbox</url>
+
+  <categories>
+    <category>Graphics</category>
+    <category>Viewer</category>
+    <category>Photography</category>
+  </categories>
+  <keywords>
+    <keyword>photo</keyword>
+    <keyword>picture</keyword>
+    <keyword>image</keyword>
+    <keyword>gallery</keyword>
+    <keyword>album</keyword>
+  </keywords>
+
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </supports>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#99c1f1</color>
+    <color type="primary" scheme_preference="dark">#1c1c1c</color>
+  </branding>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="0.1.0" date="2026-12-01">
+      <description>
+        <p>First release of the no-playback build.</p>
+      </description>
+    </release>
+  </releases>
+</component>

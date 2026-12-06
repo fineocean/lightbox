@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- The Lightbox icon: stacked slides, one in the light, in a white frame.
+       Drawn on a 400 px grid, placed with an 8 px margin at scale 0.28. -->
+  <g transform="translate(8 8) scale(0.28)">
+    <rect width="400" height="400" rx="36" fill="#000"/>
+    <!-- white frame, black margin outside it -->
+    <rect x="36" y="36" width="328" height="328" rx="18" fill="none" stroke="#fff" stroke-width="16"/>
+    <!-- the slides, scaled to sit inside the frame -->
+    <g transform="translate(200 200) scale(0.78) translate(-200 -200)">
+      <!-- slides in the dark -->
+      <rect x="122" y="52.5" width="155.5" height="35.5" rx="7" fill="#595959"/>
+      <rect x="122" y="112.5" width="155.5" height="38.5" rx="7" fill="#595959"/>
+      <rect x="122" y="248.5" width="155.5" height="38.5" rx="7" fill="#595959"/>
+      <rect x="122" y="311.5" width="155.5" height="35.5" rx="7" fill="#595959"/>
+      <!-- the one in the light -->
+      <rect x="44" y="175.5" width="311" height="48.5" rx="9" fill="#fff"/>
+    </g>
+  </g>
+</svg>

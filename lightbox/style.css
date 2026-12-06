@@ -1,0 +1,125 @@
+:root {
+  --window-bg-color: #000000;
+  --view-bg-color: #000000;
+  --headerbar-bg-color: #000000;
+  --headerbar-backdrop-color: #000000;
+  --headerbar-shade-color: transparent;
+  --sidebar-bg-color: #000000;
+  --sidebar-backdrop-color: #000000;
+  --sidebar-shade-color: transparent;
+  --popover-bg-color: #141414;
+  --dialog-bg-color: #111111;
+}
+.thumb { border-radius: 8px; background-color: #161616; }
+
+/* headers: folder picker, sidebar button */
+.root-picker label { font-weight: 700; }
+.hamburger-panel { background-color: #000000; padding: 6px; }
+headerbar.main-header { background-color: #000000; }   /* solid: the sidebar slides under it */
+.hamburger-panel > button.hamburger { background-color: #000000; box-shadow: none; }
+.hamburger-panel > button.hamburger:hover { background-color: #1e1e1e; }
+.hamburger-panel > button.hamburger:active { background-color: #2a2a2a; }
+.root-popover list { background: none; }
+.root-row .path { font-size: 0.85em; }
+
+/* sidebar folder list, with a hairline edge against the photo area */
+.sidebar-body { border-right: 1px solid #1d1d1d; }
+.folders { margin: 8px 8px; }
+.folders.rest { margin-bottom: 16px; }
+.pin-sep { margin: 4px 14px; background-color: #222222; }
+button.folder-row {
+  padding: 6px 10px 6px 6px; border-radius: 10px;
+  background: none; box-shadow: none;
+  transition: background-color 150ms ease;
+}
+button.folder-row:hover { background-color: rgba(255,255,255,0.05); }
+button.folder-row.current { background-color: rgba(255,255,255,0.11); }
+/* the 2px between folder rows (part of each row, so a dragged row carries it) */
+button.folder-row { margin-bottom: 2px; }
+button.folder-row .thumb { border-radius: 8px; }
+button.folder-row .name { color: rgba(255,255,255,0.78); }
+/* the description under the name */
+button.folder-row .detail { font-size: 0.82em; color: rgba(255,255,255,0.45); }
+button.folder-row entry.detail-edit { min-height: 26px; padding: 0 6px; font-size: 0.82em; }
+button.folder-row entry.name-edit { min-height: 28px; padding: 0 6px; }
+button.folder-row.current .name { color: #ffffff; font-weight: 600; }
+/* a row being dragged: solid, so the rows it passes over don't show through
+   (the open folder keeps its highlight, made solid) */
+button.folder-row.lifted, button.folder-row.lifted:hover { background-color: #000000; }
+button.folder-row.lifted.current { background-color: #1c1c1c; }
+.pin-mark { color: rgba(255,255,255,0.45); }
+
+/* photo strip */
+.strip-box { background-color: #050505; border-top: 1px solid #161616; }
+listview.strip { background: none; padding: 10px 0; }
+listview.strip > row { padding: 0 3px; background: none; border-radius: 10px; }
+listview.strip > row .thumb { opacity: 0.45; }
+listview.strip > row:hover .thumb { opacity: 0.75; }
+listview.strip > row .strip-tile.current .thumb { opacity: 1; }
+.strip-focus { border: 2px solid #ffffff; border-radius: 10px; }
+.video-badge {
+  margin: 5px; padding: 2px 5px; border-radius: 5px;
+  color: #ffffff; background-color: rgba(0,0,0,0.65);
+  font-size: 0.72em; font-weight: 700; font-feature-settings: "tnum";
+}
+/* a favorite in the mosaic / grid: a small white heart in the corner */
+.fav-badge { margin: 7px; color: #ffffff;
+             -gtk-icon-shadow: 0 1px 3px rgba(0,0,0,0.75); }
+.stage { margin: 18px; }
+/* no big play icon over a paused video (the controls keep theirs) */
+video.stage > overlay > image.osd { opacity: 0; }
+/* no-playback build: the button over a video's still frame */
+button.play-out { min-width: 72px; min-height: 72px; }
+button.play-out image { -gtk-icon-size: 30px; }
+
+/* feed */
+listview.feed { background: none; }
+listview.feed > row { padding: 0 0 2px 0; background: none; }
+.feed-tile .thumb { border-radius: 0; background-color: #0b0b0b; }
+
+/* layout switch. Single / feed when chosen: the same shade as the lit style
+   icon in the mosaic button (its 14% white over the button's 10%) */
+toggle-group.layout-switch > toggle:checked:not(.mosaic-toggle) { background-color: rgba(255,255,255,0.226); }
+toggle-group.layout-switch > toggle:checked:not(.mosaic-toggle):hover { background-color: rgba(255,255,255,0.26); }
+toggle-group.layout-switch > toggle:checked:not(.mosaic-toggle):active { background-color: rgba(255,255,255,0.30); }
+/* the mosaic button: while the mosaic shows it widens to hold the mosaic and
+   grid icons; StyleSwitch draws the sliding backdrop behind the chosen one */
+.mosaic-styles .style-chip { min-width: 34px; min-height: 28px;
+                             transition: opacity 200ms ease; }
+.mosaic-styles.open .style-chip { opacity: 0.5; }
+.mosaic-styles.open .style-chip:hover { opacity: 0.8; }
+.mosaic-styles.open .style-chip.chosen { opacity: 1; }
+
+/* mosaic */
+listview.mosaic { background: none; padding: 2px; }
+listview.mosaic > row { padding: 0 0 2px 0; background: none; }
+.mosaic-tile { border-radius: 3px; }
+.mosaic-tile .thumb { border-radius: 3px; transition: transform 220ms cubic-bezier(0.2, 0, 0, 1); }
+.mosaic-tile:hover .thumb { transform: scale(1.06); }
+/* resizing the photos (zoom shortcuts, Ctrl+scroll, pinch): tiles slide under the pointer
+   as rows re-pack, so no hover zoom until it settles */
+.mosaic-scroll.resizing .mosaic-tile .thumb { transform: none; transition: none; }
+/* a date section in the mosaic: its heading over a hairline */
+.mosaic-header { padding: 0 4px 8px 4px; }
+.mosaic-header label { font-weight: 700; color: rgba(255,255,255,0.85); margin-bottom: 6px; }
+.mosaic-header separator { background-color: #262626; min-height: 1px; }
+/* the same heading pinned at the top while its section scrolls under it */
+.sticky-header { background-color: #000000; }
+
+/* folder view: every folder as a 3:1 strip of its photos */
+.wide-cover, .wide-body { background-color: #000000; }
+flowbox.folder-strips > flowboxchild { padding: 0; background: none; outline: none; }
+.strip-name { font-weight: 700; font-size: 17px; color: #ffffff;
+              text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+.strip-detail { font-size: 15px; color: rgba(255,255,255,0.9);
+                text-shadow: 0 1px 3px rgba(0,0,0,0.7); }
+.strip-pin { color: #ffffff; padding: 5px; border-radius: 999px;
+             background-color: rgba(0,0,0,0.45); }
+/* the bottom band darkens a little while the description shows */
+.strip-label { border-radius: 0 0 10px 10px; }
+/* a strip's title / description being edited in place */
+.folder-strip entry.strip-name-edit { min-height: 30px; padding: 0 8px; font-weight: 700; font-size: 17px;
+  background-color: rgba(0,0,0,0.55); color: #ffffff; }
+.folder-strip entry.strip-detail-edit { min-height: 28px; padding: 0 8px; font-size: 15px;
+  background-color: rgba(0,0,0,0.55); color: #ffffff; }
+.strip-label.open { background-image: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.5) 55%); }

@@ -1,0 +1,9 @@
+#!@PYTHON@
+# Lightbox launcher, installed by meson.
+import sys
+
+sys.path.insert(0, "@PKGDATADIR@")
+
+from lightbox.app import main  # noqa: E402
+
+sys.exit(main())

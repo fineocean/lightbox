@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lightbox (No Playback)
+Comment=Browse your photo folders; videos open in your video player
+Exec=lightbox-noplayback
+Icon=io.github.fineocean.Lightbox.NoPlayback
+Terminal=false
+Categories=Graphics;Viewer;Photography;GTK;GNOME;
+Keywords=photo;picture;image;video;gallery;album;viewer;mosaic;
+StartupNotify=true

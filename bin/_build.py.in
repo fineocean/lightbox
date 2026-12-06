@@ -1,0 +1,6 @@
+# Which build this is: written by meson (see meson.build), read by constants.py.
+PLAYBACK = @PLAYBACK@
+APP_ID = "@APP_ID@"
+APP_NAME = "@APP_NAME@"
+DATA_NAME = "@DATA_NAME@"
+VERSION = "@VERSION@"

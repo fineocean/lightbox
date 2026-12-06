@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lightbox
+Comment=Browse your photo and video folders
+Exec=lightbox
+Icon=io.github.fineocean.Lightbox
+Terminal=false
+Categories=Graphics;Viewer;Photography;GTK;GNOME;
+Keywords=photo;picture;image;video;gallery;album;viewer;mosaic;
+StartupNotify=true

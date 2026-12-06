@@ -1,0 +1,56 @@
+# Builds the Windows installer (dist/Lightbox-Setup-<version>.exe).
+# Runs by hand (Actions tab > Windows > Run workflow) and on version tags
+# (v*), where it also attaches the installer to the GitHub release.
+name: Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            curl
+            unzip
+            mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-python-gobject
+            mingw-w64-ucrt-x86_64-python-pillow
+            mingw-w64-ucrt-x86_64-pyinstaller
+            mingw-w64-ucrt-x86_64-gtk4
+            mingw-w64-ucrt-x86_64-libadwaita
+            mingw-w64-ucrt-x86_64-librsvg
+            mingw-w64-ucrt-x86_64-webp-pixbuf-loader
+
+      - name: Build the app folder
+        shell: msys2 {0}
+        run: bash windows/build.sh
+
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          choco install innosetup --no-progress -y
+          $env:LIGHTBOX_VERSION = (Get-Content dist/VERSION).Trim()
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" windows\lightbox.iss
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lightbox-Windows
+          path: dist/Lightbox-Setup-*.exe
+
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Lightbox-Setup-*.exe

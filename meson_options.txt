@@ -1,0 +1,2 @@
+option('video_playback', type: 'boolean', value: true,
+  description: 'Play videos in the app. false builds the separate no-playback app (io.github.fineocean.Lightbox.NoPlayback): videos keep thumbnails but open in the system video player')
