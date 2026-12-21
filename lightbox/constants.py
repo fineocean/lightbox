@@ -25,28 +25,6 @@ WEBSITE = "https://github.com/fineocean/lightbox"
 ISSUES_URL = "https://github.com/fineocean/lightbox/issues"
 COPYRIGHT = "© 2026 FineOcean"
 LICENSE = Gtk.License.GPL_3_0  # GPL-3.0-or-later (see LICENSE)
-# The About dialog's Details page (plain text) and What's New page (AppStream markup:
-# <p>, <ul>, <li>). Keep the notes in step with the metainfo file's release.
-ABOUT_TEXT = (
-    "A fast, folder-based photo and video viewer. Point it at your folders and every "
-    "folder of photos and videos beneath them is ready to browse, with no importing "
-    "and no library to manage.\n\n"
-    "Browse one photo at a time with a gliding film strip, as an uncropped mosaic, or "
-    "as a full-width feed. Sort by name or by date, and pick up right where you "
-    "left off.\n\n"
-    "Private by design: no accounts, no ads, no tracking. Lightbox never connects to "
-    "the internet, and it only ever reads your photos, never changes them."
-)
-RELEASE_NOTES = (
-    "<p>First release.</p>"
-    "<ul>"
-    "<li>Single, mosaic and feed views, remembered per folder</li>"
-    "<li>Sort by name, or by date in day, month or year sections</li>"
-    "<li>Pin, rename, describe and reorder folders</li>"
-    "<li>Videos and animated GIF and WebP</li>"
-    "<li>Video thumbnails made in a separate sandbox</li>"
-    "</ul>"
-)
 
 IN_FLATPAK = os.path.exists("/.flatpak-info")
 WINDOWS = os.name == "nt"

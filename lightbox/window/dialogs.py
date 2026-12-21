@@ -11,8 +11,8 @@ from .. import keys, media
 from ..config import freeze, save_config
 from ..constants import DATE_FORMATS
 from .sorting import date_label
-from ..constants import (ABOUT_TEXT, APP_ID, APP_NAME, COPYRIGHT, DEVELOPER, FFMPEG, IN_FLATPAK,
-                         ISSUES_URL, LICENSE, PLAYBACK, RELEASE_NOTES, VERSION, WEBSITE)
+from ..constants import (APP_ID, APP_NAME, COPYRIGHT, DEVELOPER, FFMPEG, IN_FLATPAK,
+                         ISSUES_URL, LICENSE, PLAYBACK, VERSION, WEBSITE)
 
 class DialogsMixin:
     def show_shortcuts(self):
@@ -135,9 +135,7 @@ class DialogsMixin:
     def show_about(self):
         """The About dialog, from the details in constants.py."""
         about = Adw.AboutDialog(application_name=APP_NAME, version=VERSION,
-                                application_icon=APP_ID, comments=ABOUT_TEXT,
-                                release_notes_version=VERSION, release_notes=RELEASE_NOTES,
-                                debug_info=debug_info(),
+                                application_icon=APP_ID, debug_info=debug_info(),
                                 debug_info_filename=f"{APP_NAME.lower()}-debug-info.txt")
         for prop, value in (("developer-name", DEVELOPER), ("website", WEBSITE),
                             ("issue-url", ISSUES_URL), ("copyright", COPYRIGHT)):
@@ -182,46 +180,43 @@ class DialogsMixin:
         dialog.present(self)
 
     def _folder_groups(self):
-        """Sidebar: turn it off. Folder View: turn it off, its layout, covers.
-        The sidebar and the folder view are the two ways to change folders, so
-        one of them always stays: while one is off, the other's switch is locked."""
-        sidebar = Adw.PreferencesGroup(title="Sidebar")
-        no_sidebar = Adw.SwitchRow(title="Disable Sidebar",
-                                   active=self.config["sidebar_off"])
-        sidebar.add(no_sidebar)
+        """Switching Folders: the sidebar, the folder view, or both (never
+        neither: they are the two ways to change folders). Folder View: its
+        layout and covers, hidden while it is off."""
+        switching = Adw.PreferencesGroup(title="Switching Folders")
+        modes = ["Sidebar and Folder View", "Sidebar Only", "Folder View Only"]
+        mode = Adw.ComboRow(title="Switch Folders With", model=Gtk.StringList.new(modes),
+                            selected=2 if self.config["sidebar_off"]
+                            else 1 if self.config["folder_view_off"] else 0)
+        switching.add(mode)
         group = Adw.PreferencesGroup(title="Folder View")
-        off = Adw.SwitchRow(title="Disable Folder View", active=self.config["folder_view_off"])
         covers = Adw.SwitchRow(title="Use Folder Covers",
                                subtitle="Show one fixed cover per folder instead of rotating photos",
                                active=self.config["strip_covers"])
         layout = Adw.ComboRow(title="Layout", model=Gtk.StringList.new(["Strips", "Single Row"]),
                               selected=1 if self.config["folder_layout"] == "row" else 0)
 
-        def sync():
-            no_bar, no_view = self.config["sidebar_off"], self.config["folder_view_off"]
-            no_sidebar.set_sensitive(not no_view)
-            no_sidebar.set_subtitle(
-                "Turn the folder view back on first, so you can still switch folders"
-                if no_view else "Switch folders from the folder view instead")
-            off.set_sensitive(not no_bar)
-            off.set_subtitle(
-                "Turn the sidebar back on first, so you can still switch folders"
-                if no_bar else "Switch folders from the sidebar only")
-            covers.set_sensitive(not no_view)
-            layout.set_sensitive(not no_view)
+        def on_mode(row, _p):
+            pick = row.get_selected()
+            # Turn on before turning off: the setters refuse to leave neither.
+            if pick != 2:
+                self.set_sidebar_off(False)
+            if pick != 1:
+                self.set_folder_view_off(False)
+            if pick == 1:
+                self.set_folder_view_off(True)
+            elif pick == 2:
+                self.set_sidebar_off(True)
+            group.set_visible(not self.config["folder_view_off"])
 
-        no_sidebar.connect("notify::active", lambda r, _p: (self.set_sidebar_off(r.get_active()),
-                                                            sync()))
-        off.connect("notify::active", lambda r, _p: (self.set_folder_view_off(r.get_active()),
-                                                     sync()))
+        mode.connect("notify::selected", on_mode)
         covers.connect("notify::active", lambda r, _p: self.set_strip_covers(r.get_active()))
         layout.connect("notify::selected", lambda r, _p: self.set_folder_layout(
             "row" if r.get_selected() == 1 else "strips"))
-        group.add(off)
         group.add(layout)
         group.add(covers)
-        sync()
-        return sidebar, group
+        group.set_visible(not self.config["folder_view_off"])
+        return switching, group
 
     def set_sidebar_off(self, off):
         if off == self.config["sidebar_off"] or (off and self.config["folder_view_off"]):

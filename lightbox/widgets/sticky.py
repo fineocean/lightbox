@@ -1,4 +1,38 @@
-from gi.repository import Gtk, Pango
+from gi.repository import Graphene, Gtk, Pango
+
+
+class StickyOverlay(Gtk.Overlay):
+    """The mosaic's overlay for the pinned heading. The heading covers the
+    scrolled window's scrollbar, so the scrollbar is drawn again over it,
+    clipped to the heading (outside it the original shows as is)."""
+
+    __gtype_name__ = "LightboxStickyOverlay"
+
+    def __init__(self, scroll, sticky):
+        super().__init__(child=scroll)
+        self.scroll = scroll
+        self.sticky = sticky
+        self.add_overlay(sticky)
+        self.bar = Gtk.WidgetPaintable(widget=scroll.get_vscrollbar())
+
+    def do_snapshot(self, snapshot):
+        Gtk.Overlay.do_snapshot(self, snapshot)
+        bar = self.scroll.get_vscrollbar()
+        if not (self.sticky.get_mapped() and bar.get_mapped()):
+            return
+        ok_s, s = self.sticky.compute_bounds(self)
+        ok_b, b = bar.compute_bounds(self)
+        if not (ok_s and ok_b):
+            return
+        clip = s.intersection(b)
+        if not clip[0]:
+            return
+        snapshot.push_clip(clip[1])
+        snapshot.save()
+        snapshot.translate(Graphene.Point().init(b.get_x(), b.get_y()))
+        self.bar.snapshot(snapshot, b.get_width(), b.get_height())
+        snapshot.restore()
+        snapshot.pop()
 
 
 class StickyTitle(Gtk.Widget):

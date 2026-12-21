@@ -17,6 +17,7 @@ HOVER_BACK_MS = 500     # hover zoom returns this long after the photo size last
 from ..media import media_size
 from ..widgets import HeaderItem, MosaicRow, RowItem
 
+RESHAPE_SETTLE_MS = 400  # shape fixes from thumbnails: one re-pack once they stop coming
 STICKY_FAST_PX = 15     # scrolled more than this in a frame: a push (46 px) lasts
                         # under 3 frames, too short to read as movement
 
@@ -115,8 +116,13 @@ class MosaicMixin:
                 if tex is not None and self.fix_orientation(path, tex):
                     self.reshaped(path)
         if gen == self.mosaic_gen and self.layout == "mosaic":
-            self.layout_mosaic(focus=self.current, restore=True)
+            # Rows page first: laid out under the spinner, the width read 0, and
+            # a second full re-pack followed at the real width (check_mosaic_width).
             self.mosaic_stack.set_visible_child_name("rows")
+            self.layout_mosaic(focus=self.current, restore=True)
+            if self.relayout_id:           # queued by the shape fixes above: just done
+                GLib.source_remove(self.relayout_id)
+                self.relayout_id = 0
         elif gen == self.mosaic_gen and self.layout == "feed":
             self.layout_feed()
         self.save_dims()
@@ -132,7 +138,9 @@ class MosaicMixin:
     def layout_mosaic(self, focus=None, restore=False):
         """Lay the rows out, then scroll to `focus`. With `restore` (opening the
         folder or view), go back to the noted place instead (places.py)."""
-        self.mosaic_width = self.mosaic_scroll.get_width()
+        # The stack's page fills it: its width stands in if the rows page isn't
+        # allocated yet (just switched from the spinner).
+        self.mosaic_width = self.mosaic_scroll.get_width() or self.mosaic_stack.get_width()
         self.mosaic_win_width = self.get_width()
         width = (self.mosaic_width or 900) - 2 * MOSAIC_PAD
         # Sorted by date: sections of a day / month / year, each under its heading.
@@ -306,10 +314,15 @@ class MosaicMixin:
         else:
             self.set_mosaic_size("mosaic_row_px", self.clamp_row_px(px * scale))
 
-    def queue_relayout(self):
-        """Re-pack the mosaic 120 ms from now, keeping the scroll place."""
+    def queue_relayout(self, settle=False):
+        """Re-pack the mosaic 120 ms from now, keeping the scroll place. With
+        `settle` (shapes fixed as thumbnails stream in), wait until none came
+        for RESHAPE_SETTLE_MS: each re-pack moves every photo, and one per
+        thumbnail made the mosaic flash over and over."""
         if self.relayout_id:
-            return
+            if not settle:
+                return
+            GLib.source_remove(self.relayout_id)
 
         def run():
             self.relayout_id = 0
@@ -327,7 +340,7 @@ class MosaicMixin:
                 if self.mosaic_restore is not None:
                     self.wake_mosaic()
             return False
-        self.relayout_id = GLib.timeout_add(120, run)
+        self.relayout_id = GLib.timeout_add(RESHAPE_SETTLE_MS if settle else 120, run)
 
     def on_mosaic_frame(self):
         """Each frame while needed (wake_mosaic): restore a noted spot, or keep

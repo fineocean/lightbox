@@ -13,7 +13,7 @@ from ..constants import APP_ID, APP_NAME, HEART_OUTLINE_ICON
 from ..constants import FEED_MEMORY, FULL_MEMORY, PLAYBACK, STRIP_PX, STRIP_SNAP_MS, THUMB_DISK, THUMB_MEMORY
 from ..media import stop_all, trim_cache
 from ..util import LRU, inside, texture_bytes
-from ..widgets import FeedItem, FolderList, MosaicRow, RowItem, StickyTitle, StripTile, ZoomView
+from ..widgets import FeedItem, FolderList, MosaicRow, RowItem, StickyOverlay, StickyTitle, StripTile, ZoomView
 from .chrome import ChromeMixin
 from .dialogs import DialogsMixin
 from .favorites import FavoritesMixin
@@ -311,6 +311,10 @@ class LightboxWindow(ChromeMixin, FoldersMixin, FolderOrderMixin, OverviewMixin,
     def build_main(self):
         self.heading = Adw.WindowTitle()
         header = Adw.HeaderBar(title_widget=self.heading, css_classes=["main-header"])
+        # Keeps the title clear of the sidebar button and layout switch, which
+        # float over the header's left end (sized by place_overlay).
+        self.head_spacer = Gtk.Box()
+        header.pack_start(self.head_spacer)
         # The main menu: at the sidebar header's right end, following the sidebar's
         # edge (in the folder view, the header's right end).
         app_menu = Gio.Menu()
@@ -497,8 +501,7 @@ class LightboxWindow(ChromeMixin, FoldersMixin, FolderOrderMixin, OverviewMixin,
         heading.append(self.sticky_label)
         heading.append(Gtk.Separator())
         self.sticky.append(heading)
-        mosaic_overlay = Gtk.Overlay(child=self.mosaic_scroll)
-        mosaic_overlay.add_overlay(self.sticky)
+        mosaic_overlay = StickyOverlay(self.mosaic_scroll, self.sticky)
         mosaic_overlay.connect("get-child-position", self.place_sticky)
         self.mosaic_overlay = mosaic_overlay
         self.mosaic_scroll.get_vadjustment().connect("value-changed",
@@ -661,6 +664,12 @@ class LightboxWindow(ChromeMixin, FoldersMixin, FolderOrderMixin, OverviewMixin,
             return True
         rect.x = round(max(edge + 6, ham_w + 4))
         rect.y = (46 - h) // 2 + round(self.header_y)
+        # Reserve the widest case (sidebar closed) so the title never runs under
+        # them; resized after this pass, and only when it changes.
+        ok, sp = self.head_spacer.compute_bounds(self.heading.get_ancestor(Adw.HeaderBar))
+        need = max(0, ham_w + 4 + w + 6 - (round(sp.get_x()) if ok else 0))
+        if need != self.head_spacer.get_size_request()[0]:
+            GLib.idle_add(lambda: self.head_spacer.set_size_request(need, -1) or False)
         return True
 
     def controls_x(self, overlay):

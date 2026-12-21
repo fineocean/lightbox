@@ -108,7 +108,7 @@ class ThumbsMixin:
         if self.current == path and (not PLAYBACK or not is_video(path)) and path not in self.full:
             self.picture.set_paintable(tex)
         if self.fix_orientation(path, tex):
-            self.reshaped(path)
+            self.reshaped(path, settle=True)
         return False
 
     def fix_orientation(self, path, tex):
@@ -126,9 +126,10 @@ class ThumbsMixin:
         self.dims_dirty = True
         return True
 
-    def reshaped(self, path):
-        """A photo's stored shape turned: everything showing it follows."""
-        self.queue_relayout()
+    def reshaped(self, path, settle=False):
+        """A photo's stored shape turned: everything showing it follows. With
+        `settle`, the mosaic waits for more (queue_relayout)."""
+        self.queue_relayout(settle)
         self.feed_cache.drop(path)                   # decoded at the wrong shape
         self.feed_loading.pop(path, None)            # and one under way is too
         for item in self.feed_bound.get(path, ()):   # feed items showing it now
