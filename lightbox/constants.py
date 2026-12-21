@@ -44,9 +44,11 @@ THUMB_PX = 400        # short side of cached thumbnails
 THUMB_LONG = 2000     # ...and their long side at most (long screenshots, panoramas),
 THUMB_MIN = 168       # unless that would make the short side smaller than this
                       # (the 84px strip tile at 2x), which keeps tiles sharp
-THUMB_MEMORY = 150 * 1024 * 1024    # thumbnails kept in memory (bytes)
-FEED_MEMORY = 300 * 1024 * 1024     # sharp feed images kept in memory (bytes)
-FULL_MEMORY = 256 * 1024 * 1024     # full-size single-view images kept in memory (bytes)
+# Kept in memory (bytes). All of it is GPU memory too: on integrated graphics
+# with 1 GB of video memory, much more ran it out and froze the window.
+THUMB_MEMORY = 120 * 1024 * 1024    # thumbnails (about 140)
+FEED_MEMORY = 120 * 1024 * 1024     # sharp feed images
+FULL_MEMORY = 160 * 1024 * 1024     # full-size single-view images: a 12 MP photo and both neighbors
 THUMB_DISK = 1024 * 1024 * 1024     # thumbnail cache on disk; oldest-used go first past this
 SAVE_DELAY_MS = 1000  # "where you were" is saved at most this often while browsing
 STRIP_PX = 84         # photo strip tile size
