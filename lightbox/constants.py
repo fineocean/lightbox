@@ -18,7 +18,7 @@ DATA_NAME = getattr(_build, "DATA_NAME", "lightbox")   # settings / cache folder
 
 # Shown in the About dialog; empty fields are left out.
 APP_NAME = getattr(_build, "APP_NAME", "Lightbox")
-VERSION = getattr(_build, "VERSION", "0.1.0")   # meson's project version when built
+VERSION = getattr(_build, "VERSION", "0.1.1")   # meson's project version when built
 DEVELOPER = "FineOcean"
 WEBSITE = "https://github.com/fineocean/lightbox"
 ISSUES_URL = "https://github.com/fineocean/lightbox/issues"
