@@ -206,8 +206,6 @@ def _save(data):
             _save_failed = True
             print(f"lightbox: couldn't save settings ({e.strerror or e})", file=sys.stderr)
         return
-    if os.name == "nt":                    # Windows can't open a folder to sync it
-        return
     try:                                   # make the rename itself survive a crash
         fd = os.open(folder, os.O_RDONLY | os.O_DIRECTORY)
         try:

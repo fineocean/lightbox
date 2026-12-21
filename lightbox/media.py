@@ -211,27 +211,16 @@ def run_tool(tool, path, args, timeout, text=False):
     return None if _stopping or proc.returncode else out
 
 
-if os.name == "nt":
-    # Windows: no console window flashing up for each ffmpeg run. There are no
-    # process groups; ffmpeg runs directly (no sandbox), so the process is enough.
-    _SPAWN = {"creationflags": subprocess.CREATE_NO_WINDOW}
+# Its own process group, so stopping it reaches bwrap's children too.
+_SPAWN = {"start_new_session": True}
 
-    def _terminate(proc):
-        try:
-            proc.terminate()
-        except OSError:
-            pass
 
-    _kill = _terminate
-else:
-    # Its own process group, so stopping it reaches bwrap's children too.
-    _SPAWN = {"start_new_session": True}
+def _terminate(proc):
+    _signal(proc, signal.SIGTERM)
 
-    def _terminate(proc):
-        _signal(proc, signal.SIGTERM)
 
-    def _kill(proc):
-        _signal(proc, signal.SIGKILL)
+def _kill(proc):
+    _signal(proc, signal.SIGKILL)
 
 
 def _signal(proc, sig):

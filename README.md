@@ -4,7 +4,7 @@
 
 # Lightbox
 
-**A fast, elegant, folder-based photo and video viewer for Windows and Linux.**
+**A fast, elegant, folder-based photo and video viewer for Linux.**
 
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE) ![GTK 4](https://img.shields.io/badge/GTK-4-4a86cf) ![libadwaita](https://img.shields.io/badge/libadwaita-1.7%2B-4a86cf) ![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)
 
@@ -111,12 +111,6 @@ meson setup _build -Dvideo_playback=false
 meson install -C _build
 ```
 
-### Windows
-
-Download `Lightbox-Setup-<version>.exe` from [Releases](https://github.com/fineocean/lightbox/releases) and run it. The Windows version is the build without the video player: videos show with thumbnails and open in your default video player.
-
-The installer is built by the **Windows** workflow in GitHub Actions (`.github/workflows/windows.yml`). It runs on version tags (`v*`), where it attaches the installer to the release, and by hand from the Actions tab. The build files are in `windows/`.
-
 ## Keyboard shortcuts
 
 | Key | Action |
@@ -145,21 +139,21 @@ The installer is built by the **Windows** workflow in GitHub Actions (`.github/w
 
 Lightbox never writes to your photo folders (Flatpak can only read them). App data is stored in two folders:
 
-| Path (Linux) | Contents |
+| Path | Contents |
 |---|---|
 | `~/.config/lightbox/config.json` | Folders, pins, names, descriptions, covers, sorts, views, rotations, favorites, shortcuts, settings and where you were |
 | `~/.cache/lightbox/thumbs/` | Thumbnails, trimmed to 1 GB (least recently used first) |
 | `~/.cache/lightbox/dims.json` | Photo sizes, so views lay out instantly |
 | `~/.cache/lightbox/dates.json` | When photos were taken, for sorting by date |
 
-In the Flatpak these folders are under `~/.var/app/io.github.fineocean.Lightbox/`. On Windows the settings folder is `%LOCALAPPDATA%\lightbox`, and the cache folder is `%LOCALAPPDATA%\lightbox\cache`.
+In the Flatpak these folders are under `~/.var/app/io.github.fineocean.Lightbox/`.
 
 The cache folder is safe to delete. Damaged `config.json` is kept as `config.json.bad` and Lightbox starts with defaults.
 
 ## Security
 
 - Photos are decoded by GdkPixbuf. Where it uses the glycin loaders (as on recent Fedora and in the GNOME runtime), each image is decoded in its own sandboxed process.
-- Video thumbnails, sizes and durations come from `ffmpeg` / `ffprobe` running in a sandbox of their own: bubblewrap when run from source, the Flatpak portal's sandbox in the Flatpak. They can read only the one video, with no home folder and no network. If no sandbox is available they run without one and Lightbox prints a note. On Windows they always run without one.
+- Video thumbnails, sizes and durations come from `ffmpeg` / `ffprobe` running in a sandbox of their own: bubblewrap when run from source, the Flatpak portal's sandbox in the Flatpak. They can read only the one video, with no home folder and no network. If no sandbox is available they run without one and Lightbox prints a note.
 - Video playback uses GStreamer, as GNOME's own video player does.
 - Lightbox makes no network connections and writes its settings atomically, so a crash never leaves them half-written.
 
@@ -200,8 +194,6 @@ lightbox/               the application (a Python package; run with python3 -m l
     thumbs.py             thumbnail loading
 data/                   desktop entry, AppStream metadata, icons, screenshots
 bin/lightbox.in         the installed launcher
-windows/                Windows build: launcher, PyInstaller spec, build script, installer script
-.github/workflows/      the Windows installer build
 meson.build             build and install
 io.github.fineocean.Lightbox.yml   Flatpak manifest
 ```

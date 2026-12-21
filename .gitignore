@@ -8,10 +8,6 @@ builddir/
 build-dir/
 .flatpak-builder/
 repo/
-# Windows build output (windows/build.sh)
-/build/
-/dist/
-lightbox/_build.py
 
 # free photos + scripts used to take the store screenshots (not part of the app)
 screenshot-photos/

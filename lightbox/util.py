@@ -17,8 +17,7 @@ def fmt_duration(seconds):
     return f"{h}:{m:02}:{s:02}" if h else f"{m}:{s:02}"
 
 
-# Path separators: "/" on Linux and macOS; "\" and "/" on Windows.
-SEPS = os.sep + (os.altsep or "")
+SEPS = os.sep
 
 
 def pretty(path):

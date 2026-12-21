@@ -1,6 +1,5 @@
 import os
 import shutil
-import sys
 import warnings
 
 from gi.repository import GdkPixbuf, GLib, Gtk
@@ -27,21 +26,16 @@ COPYRIGHT = "© 2026 FineOcean"
 LICENSE = Gtk.License.GPL_3_0  # GPL-3.0-or-later (see LICENSE)
 
 IN_FLATPAK = os.path.exists("/.flatpak-info")
-WINDOWS = os.name == "nt"
 CONFIG = os.path.join(GLib.get_user_config_dir(), DATA_NAME, "config.json")
-# Windows: GLib's cache folder is the browser cache (INetCache), which Disk
-# Cleanup empties; the cache goes in a subfolder of the settings folder instead.
-CACHE_DIR = (os.path.join(os.path.dirname(CONFIG), "cache") if WINDOWS
-             else os.path.join(GLib.get_user_cache_dir(), DATA_NAME))
+CACHE_DIR = os.path.join(GLib.get_user_cache_dir(), DATA_NAME)
 CACHE = os.path.join(CACHE_DIR, "thumbs")
 DIMS_FILE = os.path.join(CACHE_DIR, "dims.json")
 DATES_FILE = os.path.join(CACHE_DIR, "dates.json")   # when photos were taken (EXIF)
 HOME = os.path.expanduser("~")
 # The app was called "Gallery" before: the full app carries its settings over
 # once (the no-playback build starts fresh). Inside Flatpak the host's ~/.config
-# is readable through the home permission. Linux only: Gallery never ran
-# elsewhere, and a "gallery" folder there belongs to some other app.
-LEGACY = DATA_NAME == "lightbox" and sys.platform.startswith("linux")
+# is readable through the home permission.
+LEGACY = DATA_NAME == "lightbox"
 LEGACY_CONFIG = os.path.join(os.path.join(HOME, ".config") if IN_FLATPAK
                              else GLib.get_user_config_dir(), "gallery", "config.json")
 LEGACY_CACHE_DIR = os.path.join(GLib.get_user_cache_dir(), "gallery")
